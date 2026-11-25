@@ -1,6 +1,6 @@
 # Photo Guess privacy policy
 
-_Effective: 2026.11.16 (previous version: 2026.10.25)_
+_Effective: 2026.11.25 (previous version: 2026.11.24)_
 
 Photo Guess is a party game. Everyone's phone joins the **host**: either one player's phone, or an Android TV that everyone watches. In the same room, phones join over Wi-Fi or a phone's hotspot; in an **online game**, players who are apart join the host's phone over the internet, through our relay (see **Online games**). A photo appears on every screen (or, when a TV hosts, on the TV), and everyone guesses whose photo it is. Below, the **host's device** means that phone or that TV.
 
@@ -13,7 +13,7 @@ We built it so that your photos stay with the people you're playing with. We (th
 - **They are deleted.** The host's device deletes the photos when the game ends, and clears out anything left over every time the app starts and every time a new game begins.
 - **Online games are end-to-end encrypted.** They go through our relay, which can't read your photos, names or games and keeps nothing. It sees only internet addresses, timing and sizes, as any server that passes data on does. See **Online games**.
 - **Other players see your photos.** Anyone in your game can see each photo while it's on screen, and could take a screenshot or a picture of the screen. Only add photos you're happy to share with them.
-- **Hide faces blurs faces only while people guess.** At the reveal, everyone in the game sees the real photo. Faces are found on your phone and never identified; see **Hide faces**.
+- **Hide faces blurs faces only while people guess.** At the reveal, everyone in the game sees the real photo. Faces are found on your own phone, or in your browser, and never identified; see **Hide faces**.
 
 ## Photos
 
@@ -32,7 +32,7 @@ While a round is on screen everyone in the game can see its photo, just as if yo
 
 ## Your name, colour and photo
 
-You type a display name and pick a colour to play. They are kept in the app's memory, sent to the host's device and shown to the other players in the game (and on the TV, when one hosts), and forgotten when you close the app, except for what lets you come back to a game, below. You can also take a photo of yourself as your player picture; see Camera. While you host a game, your phone also announces your name on the local network (as "<your name>'s game") so nearby phones can list the game; it stops when you close the game. A TV announces itself as "TV's game".
+You type a display name and pick a colour to play. They are kept in the app's memory, sent to the host's device and shown to the other players in the game (and on the TV, when one hosts), and forgotten when you close the app, except for what lets you come back to a game, below. You can also take a photo of yourself as your player picture; see Camera. While you host a game, your phone also announces your name on the local network (as "&lt;your name&gt;'s game") so nearby phones can list the game; it stops when you close the game. A TV announces itself as "TV's game".
 
 **Coming back to a game.** If the app is closed or your phone restarts during a game you joined, Photo Guess can take you back into it as the same player. For that, while you're in the game, your phone keeps one small file holding what it needs to rejoin: your name and colour, whether you joined only to guess, where the game is (the host's local address, or the online game's room and the host's key), the game's join secret or PIN and a token from the host, when it last heard from the host, and, in an online game, the players you blocked and the photos you hid. It never holds a photo or your selfie. The file is left out of iCloud and Android backups, is deleted when you leave the game or the game ends, and is never used more than an hour after your phone last heard from the host. The host's own phone keeps no such file.
 
@@ -40,7 +40,7 @@ You type a display name and pick a colour to play. They are kept in the app's me
 
 The camera does two things. It scans the host's QR code to join: nothing is recorded or saved, and those camera pictures never leave your phone.
 
-If you choose **Take a selfie**, it also takes one photo of you as your player picture. This is optional; without it you play with your colour. The photo is cropped small, with its location and camera details removed. The app keeps it in memory only and deletes the camera's temporary copy straight away. It goes only to the host's device, which also keeps it in memory only, and is shown to the players in that game (and on the TV, when one hosts). The host's device drops it when the game closes, and your phone forgets it when you close the app or if the host removes it. On Android the picture is taken by your phone's own camera app, and some camera apps keep their own copy in your gallery; Photo Guess can't control that.
+It can also take one photo of you as your player picture: tap your player picture (the one with a small camera on it) to take a selfie. This is optional; without it you play with your colour. The photo is cropped small, with its location and camera details removed. The app keeps it in memory only and deletes the camera's temporary copy straight away. It goes only to the host's device, which also keeps it in memory only, and is shown to the players in that game (and on the TV, when one hosts). The host's device drops it when the game closes, and your phone forgets it when you close the app or if the host removes it. On Android the picture is taken by your phone's own camera app, and some camera apps keep their own copy in your gallery; Photo Guess can't control that.
 
 On Android, QR codes are read with Google's ML Kit library (see **Google ML Kit**); joining from the nearby-games list with the 4-digit PIN avoids using the scanner. On iPhone and iPad, QR codes are read with Apple's built-in tools and nothing is sent.
 
@@ -53,7 +53,8 @@ You can join by holding your phone to the back of the host's phone instead of sc
 The host can turn on **Hide faces** for a game. A face gives a photo away at a glance, so in this mode faces are blurred while everyone guesses, to make the game fairer. It is off unless the host turns it on.
 
 - **Faces are found on your phone.** When you add photos to a Hide faces game, your phone looks for faces in each photo and blurs them, using Google's ML Kit library on your phone (see **Google ML Kit**). It only finds where faces are in the picture: it never works out whose face it is, and it does not use faces to identify anyone. The face positions are used to blur that photo and then forgotten; no face data is stored, sent to any server or kept anywhere.
-- **Two versions go to the host's device.** For a photo with a face in it, your phone sends two versions over your local network (or, in an online game, through our relay, encrypted) to the host's device, like any game photo: the blurred one and the unblurred one. A photo with no face found is sent once, as usual. Before you confirm, your phone shows you the photos blurred as they will be sent, so you can swap out any photo where a face was missed.
+- **In a browser, the browser finds them.** If you play from a web browser, the game's page finds faces in the browser itself, with the open-source UltraFace face model run by ONNX Runtime Web (both under the MIT licence). The page loads them only from the server it came from, and only when you open the photo screen of a Hide faces game. Like the app, it only finds where faces are, never whose they are, and finding faces sends nothing anywhere: no photo, face or usage information. ML Kit isn't used in a browser.
+- **Two versions go to the host's device.** For a photo with a face in it, your phone (or your browser) sends two versions over your local network (or, in an online game, through our relay, encrypted) to the host's device, like any game photo: the blurred one and the unblurred one. A photo with no face found is sent once, as usual. Before you confirm, your phone or browser shows you the photos blurred as they will be sent, so you can swap out any photo where a face was missed.
 - **Everyone sees the unblurred photo at the reveal.** Players guess with the blurred photo; when the answer is revealed, every player in the game sees the photo unblurred (on the TV, when one hosts). Hide faces is there to make guessing fair, not to keep faces from the other players: only add photos you're happy for everyone in the game to see unblurred.
 - **Kept and deleted like any game photo.** The host's device stores both versions in its game folder, which is left out of backups, and lets other phones download the unblurred one only while that photo's answer is on screen (when a TV hosts, no phone downloads either version). The other phones keep it in memory only. Both versions are deleted when the game ends, or earlier if the photo is removed, exactly as described under **Photos**.
 
@@ -63,7 +64,7 @@ An Android TV (or Google TV) can host a game that everyone watches. The TV only 
 
 - **Photos go to the TV and show only there.** Each phone sends its confirmed photos over your local network to the TV, like to a host's phone. The TV shows each round's photo; the phones in a TV game never receive or download a round's photo, the unblurred version included. Players answer on their phones.
 - **Kept and deleted on the TV.** The TV stores the game's photos in the app's game folder, which is left out of Android's backups. It deletes them when the game reaches the final scores, when the game is ended and when it is closed. If the app on the TV was stopped in the middle of a game (for example, the TV was switched off at the wall), the TV deletes them the next time Photo Guess starts on it: on a shared TV that may be a while, so end the game before switching the TV off.
-- **Nothing else changes.** Player pictures and names go to the TV and the phones as in any game, in memory only. The TV never uses a camera, never scans a code and never looks for faces: Hide faces is done on each player's phone, as above.
+- **Nothing else changes.** Player pictures and names go to the TV and the phones as in any game, in memory only. The TV never uses a camera, never scans a code and never looks for faces: Hide faces is done on each player's phone, or in their browser, as above.
 
 ## Google ML Kit
 
@@ -129,4 +130,5 @@ If this policy changes, the new version will be posted at this address with a ne
 ## Contact
 
 Questions and reports: cristianstinca.support@gmail.com
+
 Developer: Cristian Stinca
